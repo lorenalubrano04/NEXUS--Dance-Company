@@ -1,0 +1,440 @@
+/* -- NEXUS DANCE COMPANY STILE GRAFICO PRINCIPALE -- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f2ed;
+    color: #252525;
+    line-height: 1.7;
+    font-size: ;
+}
+
+/*INTESTAZIONE*/
+header {
+    background-color: #211c1e;
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 20px 25px;
+}
+
+header h1 {
+    font-size: 48px;
+    letter-spacing: 9px;
+    font-weight: 500px;
+}
+
+header p {
+    color: #d6c5c7;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+/* NAVIGAZIONE */
+nav {
+    background-color: #211c1e;
+    padding: 18px 10px 25px;
+    text-align: center;
+    border-bottom: 1px solid #514348;
+}
+
+nav a {
+    display: inline-block;
+    color: #f5f2ed;
+    text-decoration: none;
+    margin: 5px 18px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c88b9b;
+}
+
+/*PRESENTAZIONE PRINCIPALE*/
+
+.hero {
+    background: linear-gradient(
+        rgba(33, 28, 30, 0.88),
+        rgba(33, 28, 30, 0.88)
+    );
+    color: #ffffff;
+    text-align: center;
+    padding: 110px 25px;
+}
+
+.hero .sottotitolo {
+    color: #d6a7b2;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
+
+.hero h2 {
+    color: #d6a7b2;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 17px;
+    color: #e5dfe0;
+}
+/*SEZIONI GENERALI*/
+
+.sezione {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 75px 30px;
+}
+
+.sezione h2 {
+    color: #762f43;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.sezione h3 {
+    color: #762f43;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 20px;  
+}
+
+.sezione p {
+    color: #555555;
+    font-size: 16px;
+    max-width: 850px;
+    text-align: left;
+}
+
+/*CONTENITORI DELLE PRODUZIONI E TOURNEE*/
+
+.contenuto-card {
+    background-color: #ffffff;
+    border-left: 4px solid #762f43;
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.contenuto-card h3 {
+    color: #762f43;
+    font-size: 21px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/*STILE TABELLE TOURNEE*/
+.tournee-spettacolo {
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.tournee-spettacolo table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+.tournee-spettacolo th,
+.tournee-spettacolo td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #D8C3A5;
+}
+.tournee-spettacolo th {
+    color: #762f43;
+    font-weight: 600;
+    background-color: rgba(128, 0, 32, 0.08);
+    border-bottom: 2px solid #800020;
+}
+
+.tournee-spettacolo tr:last-child td{
+    border-bottom: none;
+}
+
+.tournee-spettacolo tbody tr:hover {
+    background-color: rgba(216,195,165,0.25);
+}
+/*PIEDE DI PAGINA*/
+
+footer {
+    background-color: #211c1e;
+    color: #d6c5c7;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/*VISUALIZZAZIONE DA SMARTPHONE*/
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 36px;
+    }
+
+    nav a {
+        margin: 7px 9px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .sezione {
+        padding: 50px 22px;
+    }
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 8px;
+}
+
+.didascalia-immagine {
+    display: block
+    width: 45%;
+    margin: 4px 0 20px auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    color: #888;    
+    font-style: italic;
+    text-align: auto;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .hero-image {
+        height: 250px;
+    }
+}
+
+.figure-team {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 100%;
+    margin: 35px auto;
+    align-items: stretch;
+}
+
+.figure-team .contenuto-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+}
+@media (max-width: 700px) {
+    .figure-team {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progetti-compagnia .contenuto-card: :only-of-type {
+    grid-column: 1 / -1;
+    width: 75%;
+    max-width: 800px;
+    justify-self: center;
+    box-sizing: border-box;
+}
+
+/* SEZIONE SPETTACOLI */
+
+.intro-spettacoli {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.spettacoli-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px auto;
+    max-width: 1100px;
+}
+
+.spettacolo-card {
+    background-color: #D8C3A5;
+    border-left: 5px solid #800020;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: trNSFORM 0.3s ease;
+}
+
+.spettacolo-card:hover {
+    transform: translateY(-6px);
+}
+
+.spettacolo-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.titolo-spettacolo {
+    background: none;
+    border: none;
+    color: #800020;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.titolo-spettacolo:hover {
+    text-decoration: underline;
+}
+
+/*FINESTRA DEI DETTAGLI*/
+
+.finestra-spettacolo {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenuto-finestra {
+    background: #F5EBDD;
+    color: #333;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+}
+
+.contenuto-finestra img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.contenuto-finestra h3 {
+    color: #800020;
+    margin-top: 20px;
+}
+
+.chiudi-finestra {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: #800020;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+}
+
+/*ADATTAMENTO A TABLET E SMARTPHONE*/
+
+@media (max-width: 750px) {
+    .spettacoli-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+#form-prenotazione {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#form-prenotazione label {
+    color: #762f43;
+    font-weight: 600;
+}
+
+#form-prenotazione input,
+#form-prenotazione select {
+    padding: 12px;
+    border: 1px solid #d8c3a5;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+#form-prenotazione button {
+    background-color: #800020;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+#form-prenotazione button:hover {
+    background-color: #762f43;
+}
+
+/*Tabella area amministrativa*/
+
+main.sezione table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #fffaf3;
+}
+
+main.sezione th,
+main.sezione td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #d8c3a5;
+    line-height: 1.5;
+}
+
+mai.sezione tr:hover {
+    color: #800020;
+    background-color: rgba(128, 0, 32, 0.08);
+    font-weight: 600;
+}
+
+main.sezione tr:hover {
+    background-color: rgba(216,195,165, 0.25);
+}

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS Dance Company</title>
+<link rel="stylesheet" href="{{ url_for( 'static', filename='style.css') }}">
+</head>
+<body>
+<!--MENU PRINCIPALE-->
+
+    <header> 
+        <h1> NEXUS Dance Company</h1>
+    <p>DANCE COMPANY</p>
+    </header>
+    
+    <nav> 
+        <a href="#home">Home</a>
+        <a href="#compagnia">La compagnia</a>
+        <a href="#spettacoli">Spettacoli</a>
+        <a href="#tournée">Tournée</a>
+        <a href="#contatti">Contatti</a>
+    </nav>
+
+    <!--PRESENTAZIONE PRINCIPALE-->
+
+    <main> 
+        
+        <section id="home" class="hero">
+            <img src="{{ url_for('static', filename='images/nexus-dancers.png')}}"
+            alt="Performer di NEXUS Dance Company"
+            class="hero-image">
+        
+<figcaption class="didascalia-immagine">
+                Immagine realizzata attraverso l'utilizzo dell'intelligenza artificiale (ChatGBT OpenAI). 
+                Creata appositamente per questo prototipo digitale.
+</figcaption>
+
+        <p class="sottotitolo">CONTEMPORARY DANCE</p>
+
+        <h2>Il movimento incontra l'espressione</h2>
+
+        <p>
+            NEXUS Dance Company è una compagnia di danza contemporanea,
+            la quale esplora il linguaggio del corpo attraverso diverse
+            produzioni artistiche e tournée internazionali.
+        </p>
+    </section>
+    
+    <!-- LA COMPAGNIA-->
+     <section id="compagnia" class="sezione">
+        <h2>La nostra compagnia</h2>
+
+     <p>
+        NEXUS Dance Company è una realtà artistica che si occupa della ricerca di nuove forme di movimento attraverso nuove forme di espressione in continua evoluzione.
+     </p>
+
+     <p>
+        La compagnia nasce con lo scopo di valorizzare il linguaggio del corpo, stimolare la creatività e realizzare performance capaci di coinvolgere ed emozionare il pubblico.
+     </p>
+     
+     <div class="contenuto-card">
+        <h3>Il nostro obiettivo</h3>
+        <p>
+            Diffondere la cultura della danza contemporanea, sostenere l'attività artistica e creare sempre nuove emozioni capaci di connettere artisti e pubblico senza avere la necessità di comunicare in modo diretto. 
+        </p>
+     </div>
+
+     <div class="contenuto-card">
+        <h3>Il nostro team artistico</h3>
+        <p>
+            NEXUS Dance Company nasce dalla collaborazione tra coreografi e danzatori professionisti che hanno in comune la passione per quest'arte e la necessità di comunicare attraverso il movimento.
+        </p>
+     </div>
+
+     <div class="figure-team">
+
+        <div class="contenuto-card">
+        <h3>Direzione artistica e coreografica</h3>
+        <p>
+            La direzione artistica si occupa di realizzare l'identità creativa della compagnia e coordinare la creazione delle produzioni sviluppando, così, nuovi processi di ricerca.
+        
+        </p>
+     </div>
+
+     <div class="contenuto-card">
+        <h3>I danzatori</h3>
+        <p>
+            I danzatori sono il cuore pulsante della compagnia che, grazie alla loro tecnica, professionalità e espressività trasformano il movimento in un vero linguaggio di comunicazione capace di emozionare e coinvolgere lo spettatore.
+        </p>
+     </div>
+     </div>
+
+     <div class="contenuto-card">
+        <h3>Collaborazioni artistiche</h3>
+        <p>
+            Sviluppiamo collaborazioni con artisti di fama internazionale provenienti da realtà culturali diverse, dando vita a nuovi progetti creativi.
+        </p>
+    </div>
+    </section>
+     
+     <!-- SPETTACOLI-->
+     
+     <section id="spettacoli" class="sezione"> 
+        <h2>Le nostre produzioni</h2>
+
+        <p class="intro-spettacoli">
+        Scopri le diverse produzioni che compongono il repertorio della compagnia.
+        Clicca sul titolo per entrare nel vivo di ogni spettacolo.
+
+        </p>
+
+        <div class="spettacoli-container">
+
+        <div class="spettacolo-card">
+            <img src="{{  url_for('static', filename='images/frammenti.jpg') }}"
+            alt="Danzatori - Frammenti di noi">
+            <h3>
+                <button class="titolo-spettacolo"
+                onclick="apriSpettacolo('frammenti')">
+
+                Frammenti di noi
+
+        </button>
+    </h3>
+</div>
+
+        <div class="spettacolo-card">
+            <img src="{{ url_for('static', filename='images/silenzio.jpg') }}"
+            alt="Danzatori - Il peso del silenzio">
+            <h3>
+                <button class="titolo-spettacolo"
+                onclick="apriSpettacolo('silenzio')">
+            
+                Il peso del silenzio
+    
+        </button>
+    </h3>
+</div>
+
+        <div class="spettacolo-card">
+            <img src="{{ url_for('static', filename='images/tempo.jpg') }}"
+                 alt="Danzatori - Il ritmo del tempo">
+            <h3>
+                <button class="titolo-spettacolo"
+                onclick="apriSpettacolo('tempo')">
+
+                Il ritmo del tempo
+    
+        </button>
+    </h3>
+</div>
+
+<div id="finestra-spettacolo" class="finestra-spettacolo">
+    <div class="contenuto-finestra">
+        <button class="chiudi-finestra"
+                onclick="chiudiSpettacolo()"
+                aria-label="Chiudi">&times;</button>
+
+        <img id="immagine-dettaglio" src="" alt="">
+        <h3 id="titolo-dettaglio"></h3>
+        <p id="descrizione-dettaglio"></p>
+    </div>
+</div>
+</section>
+
+    <!-- TOURNEE -->
+
+    <section id="tournée" class="sezione">
+        <h2>Tournée</h2>
+
+        <p>
+            NEXUS si esibisce in teatri nazionali e internazionali 
+            attraverso tournée organizzate in diverse città.
+        </p>
+
+        <div class="contenuto-card">
+            <h3>Prossime rappresentazioni</h3>
+            <p>
+                Consulta le date, i teatri e le città 
+                delle prossime rappresentazioni.
+            </p>
+        </div>
+
+        <div class="contenuto-card tournee-spettacolo">
+            <h3>Frammenti di noi</h3>
+            <table>
+                <tr>
+                    <th>Data</th>
+                    <th>Città e Paese</th>
+                    <th>Teatro</th>
+                </tr>
+                 <tr>
+                    <td>15 marzo 2027</td>
+                    <td>Roma, Italia</td>
+                    <td>Teatro Argentina</td>
+                </tr>
+                 <tr>
+                    <td>22 marzo 2027</td>
+                    <td>Parigi, Francia</td>
+                    <td>Théâtre de la Ville</td>
+                </tr>
+                <tr>
+                    <td>5 aprile 2027</td>
+                    <td>Milano, Italia</td>
+                    <td>Piccolo Teatro</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="contenuto-card tournee-spettacolo">
+            <h3>Il peso del silenzio</h3>
+            <table>
+                <tr>
+                    <th>Data</th>
+                    <th>Città e Paese</th>
+                    <th>Teatro</th>
+                </tr>
+                <tr>
+                    <td>18 aprile 2027</td>
+                    <td>Napoli, Italia</td>
+                    <td>Teatro Bellini</td>
+                </tr>
+                <tr>
+                    <td>26 aprile 2027</td>
+                    <td>Berlino, Germania</td>
+                    <td>Volksbühne</td>
+                </tr>
+                 <tr>
+                    <td>8 maggio 2027</td>
+                    <td>Torino, Italia</td>
+                    <td>Teatro Carignano</td>
+                </tr>
+            </table>
+        </div>
+
+         <div class="contenuto-card tournee-spettacolo">
+            <h3>Il ritmo del tempo</h3>
+            <table>
+                <tr>
+                    <th>Data</th>
+                    <th>Città e Paese</th>
+                    <th>Teatro</th>
+                </tr>
+                <tr>
+                    <td>16 maggio 2027</td>
+                    <td>Firenze, Italia</td>
+                    <td>Teatro della Pergola</td>
+                </tr>
+                <tr>
+                    <td>24 maggio 2027</td>
+                    <td>Londra, Regno Unito</td>
+                    <td>Sadler's Wells</td>
+                </tr>
+                 <tr>
+                    <td>2 giugno 2027</td>
+                    <td>Venezia, Italia</td>
+                    <td>Teatro Goldoni</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="prenotazioni" class="sezione">
+        <h2>Prenota qui</h2>
+        <p>
+            Scegli qui lo spettacolo che desideri e inserisci i tuoi dati per completare la prenotazione.
+        </p>
+
+        <div class="contenuto-card">
+            <h3>Modulo di prenotazione</h3>
+
+            <form id="form-prenotazione">
+
+                <label for="nome">Nome e cognome</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">Indirizzo email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="spettacolo_id">Scegli lo spettacolo</label>
+                <select id="spettacolo_id" name="spettacolo_id" required>
+                    <option value="">Seleziona lo spettacolo</option>
+                    <option value="1">Frammenti di noi</option>
+                    <option value="2">Il peso del silenzio</option>
+                    <option value="3">Il ritmo del tempo</option>
+                </select>
+
+                <label for="rappresentazione_id">Scegli data e luogo dello spettacolo</label>
+                <select id="rappresentazione_id" name="rappresentazione_id" required disabled>
+                    <option value="">Seleziona prima uno spettacolo</option>
+                </select>
+
+                <button type="submit">Invia prenotazione</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- I CONTATTI-->
+     
+    <section id="contatti" class="sezione">
+        <h2>Contatti</h2>
+
+        <p>
+            Per informazioni sulla compagnia,
+            sugli spettacoli e sulle tournée,
+            consulta questa sezione.
+        </p>
+
+        <div class="contenuto-card">
+            <h3>Contattaci</h3>
+            <p><strong>Email:</strong>info@nexusdancecompany.it</p>
+            <p><strong>Telefono:</strong>+39 06 1234567</p>
+            <p><strong>Instagram:</strong>@nexusdancecompany</p>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- PIEDE DI PAGINA -->
+
+    <footer>
+        <p>&copy; 2026 NEXUS Dance Company</p>
+        <p>Contemporary Dance | International Tours</p>
+    </footer>
+
+    <script>
+
+    const spettacoli = {
+        frammenti: {
+            titolo: "Frammenti di noi",
+            immagine: "{{ url_for('static', filename='images/frammenti.jpg')}}",
+            descrizione: "Una creazione basta sulla ricerca dell'identità personale attraverso ricordi passati e esperienze che contribuiscono a una riflessione e una scoperta introspettiva, utilizzando come mezzo di comunicazione il linguaggio del corpo."
+        },
+
+        silenzio: {
+            titolo:"Il peso del silenzio",
+            immagine: "{{ url_for('static', filename='images/silenzio.jpg')}}",
+            descrizione: "Uno spettacolo che racconta la quotidianità della vita frenetica di tutti i giorni atravverso suoni e rumori suggestivi spostando poi l'attenzione sull'importanza del silenzio, e su come attraverso essa sia possibile comunicare più delle parole stesse."
+        },
+
+        tempo: {
+            titolo: "Il ritmo del tempo",
+            immagine: "{{ url_for('static', filename='images/tempo.jpg')}}",
+            descrizione: "Una riflessione su cos'è il tempo, come viene percepito e quanto possa influire sulle nostre vite, senza accorgesene, prestando attenzione sulle tracce che ogni esperienza lascia dentro di noi."
+        },
+    };
+
+    function apriSpettacolo(nome) {
+        const spettacolo = spettacoli[nome];
+
+        document.getElementById("titolo-dettaglio").textContent =
+        spettacolo.titolo;
+
+        document.getElementById("descrizione-dettaglio").textContent =
+        spettacolo.descrizione;
+
+        document.getElementById("immagine-dettaglio").src =
+        spettacolo.immagine;
+
+        document.getElementById("immagine-dettaglio").alt =
+        spettacolo.titolo;
+
+        document.getElementById("finestra-spettacolo").style.display =
+        "flex";
+    }
+
+    function chiudiSpettacolo() {
+        document.getElementById("finestra-spettacolo").style.display =
+        "none";
+    }
+
+    document.getElementById("finestra-spettacolo")
+        .addEventListener("click", function(event) {
+            if (event.target === this) {
+                chiudiSpettacolo();
+            }
+    });
+    </script>
+
+    <script>
+
+        const selezioneSpettacolo = document.getElementById("spettacolo_id");
+    const selezioneRappresentazione = document.getElementById("rappresentazione_id");
+
+    selezioneSpettacolo.addEventListener("change", async function () {
+        
+        const spettacoloId = this.value;
+
+        selezioneRappresentazione.innerHTML =
+            '<option value ="">Caricamento delle date...</option>';
+
+        selezioneRappresentazione.disabled = true;
+
+        if (!spettacoloId) {
+            selezioneRappresentazione.innerHTML =
+               '<option value = "">Selezione prima uno spettacolo</option>';
+            return;
+        }
+
+        try {
+            const risposta = await fetch(`/api/rappresentazioni/${spettacoloId}`);
+            const rappresentazioni = await risposta.json();
+
+            selezioneRappresentazione.innerHTML =
+            '<option value="">Seleziona una rappresentazione</option>';
+
+            rappresentazioni.forEach(function (rappresentazione) {
+
+                const opzione = document.createElement("option");
+
+                opzione.value = rappresentazione.id;
+
+                opzione.textContent =
+                    `${rappresentazione.data} - ${rappresentazione.citta}, ${rappresentazione.paese} - ${rappresentazione.teatro}`;
+                
+                    selezioneRappresentazione.appendChild(opzione);
+            });
+
+            selezioneRappresentazione.disabled = rappresentazioni.lenght === 0;
+
+        } catch (errore) {
+            selezioneRappresentazione.innerHTML =
+              '<option value="">Errore nel caricamento delle date</option>';
+        }
+    });
+
+    document.getElementById("form-prenotazione").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const datiPrenotazione = {
+            nome: document.getElementById ("nome").value,
+            email: document.getElementById("email").value,
+            spettacolo_id: document.getElementById("spettacolo_id").value,
+            rappresentazione_id: document.getElementById("rappresentazione_id").value
+        };
+
+        try {
+            const risposta =await fetch("/api/prenotazioni", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(datiPrenotazione)
+            });
+
+        const risultato = await risposta.json();
+
+        if(risposta.ok) {
+            alert("Prenotazione registrata correttamente!");
+            document.getElementById("form-prenotazione").reset();
+            selezioneRappresentazione.disabled = true;
+            selezioneRappresentazione.innerHTML =
+              '<option value="">Seleziona prima uno spettacolo</option>';
+        } else {
+            alert(risultato.errore);
+        }
+     
+    } catch (errore) {
+        alert("Errore durante l'invio della prenotazione.");
+    }
+});
+
+    </script>
+    
+    </document>
+</body>
+</html>

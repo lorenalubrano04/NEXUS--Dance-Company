@@ -1,0 +1,76 @@
+<!DOCTYPE html> 
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amministrazione - NEXUS Dance Company</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>NEXUS</h1>
+        <p>DANCE COMPANY</p>
+    </header>
+
+    <main class="sezione">
+        <h2>Area amministrativa</h2>
+
+        <p>Elenco delle prenotazioni ricevute.</p>
+
+        <div class="contenuto-card">
+
+            <h3>Riepilogo prenotazioni</h3>
+            <p>
+                Prenotazioni totali:
+                <strong>{{ totale_prenotazioni }}</strong>
+            </p>
+        </div>
+        
+            {% if prenotazioni %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Spettacolo</th>
+                        <th>Data</th>
+                        <th>città</th>
+                        <th>Paese</th>
+                        <th>Teatro</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prenotazione in prenotazioni %}
+
+                    <tr>
+                        <td>{{ prenotazione.nome }}</td>
+                        <td>{{ prenotazione.email }}</td>
+                        <td>{{ prenotazione.titolo }}</td>
+                        <td>{{ prenotazione.data }}</td>
+                        <td>{{ prenotazione.citta }}</td>
+                        <td>{{ prenotazione.paese }}</td>
+                        <td>{{ prenotazione.teatro }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <p>Non sono ancora presenti prenotazioni.</p>
+
+            {% endif %}
+
+        </div>
+
+        <p>
+            <a href="/">Torna alla pagina principale</a>
+        </p>
+
+    </main>
+</body>
+</html>
